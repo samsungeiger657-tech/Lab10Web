@@ -1,0 +1,8 @@
+<?php
+require_once __DIR__.'/../../class/Mobil.php';require_once __DIR__.'/../../class/Mahasiswa.php';require_once __DIR__.'/../../class/Produk.php';
+$m1=new Mobil();$m2=new Mobil('Hijau','Toyota',250000000);$m1->gantiWarna('Merah');
+$mahasiswas=[new Mahasiswa('312510001','Andi','Teknik Informatika'),new Mahasiswa('312510002','Budi','Sistem Informasi'),new Mahasiswa('312510003','Citra','Teknik Informatika')];$mahasiswas[1]->ubahProgramStudi('Manajemen Informatika');
+$p=new Produk('P001','Keyboard',150000,5);$p->ubahHarga(175000);$p->tambahStok(3);
+?>
+<h2>Demo Class dan Object</h2><h3>Mobil</h3><p>Mobil A: <?= $m1->tampilkanInfo() ?></p><p>Mobil B: <?= $m2->tampilkanInfo() ?></p><h3>Latihan 1 — Mahasiswa</h3><ul><?php foreach($mahasiswas as $m): ?><li><?= htmlspecialchars($m->tampilkanData(),ENT_QUOTES,'UTF-8') ?></li><?php endforeach ?></ul><h3>Pengayaan Produk</h3><p><?= $p->tampilkanInfo() ?></p><h3>Form dinamis (contoh seluruh tipe)</h3>
+<?php $f=new Form('', 'Kirim contoh');$f->addField('nama','Nama','text',[],true);$f->addField('tanggal','Tanggal lahir','date',[],true);$f->addField('email','Email','email',[],true);$f->addField('password','Password','password');$f->addField('alamat','Alamat','textarea',[],false,'Alamat contoh');$f->addField('agama','Agama','select',['Islam'=>'Islam','Kristen'=>'Kristen','Katolik'=>'Katolik','Hindu'=>'Hindu','Budha'=>'Budha'],true,'Islam');$f->addField('gender','Jenis kelamin','radio',['L'=>'Laki-laki','P'=>'Perempuan'],true);$f->addField('hobi','Hobi','checkbox',['membaca'=>'Membaca','coding'=>'Coding','traveling'=>'Traveling']);$f->displayForm(); ?>
